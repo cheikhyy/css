@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Academy — Apprends le CSS étape par étape</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #151929;
+    --card: #1c2138;
+    --border: #2a3155;
+    --accent: #5b8dee;
+    --green: #3ecf8e;
+    --orange: #f7a348;
+    --pink: #e05aab;
+    --text: #e8ecf8;
+    --muted: #7a85a8;
+    --code-bg: #0a0c14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--green); }
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .progress-track {
+    width: 160px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 3rem 1rem 2rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--green);
+    background: rgba(62,207,142,0.1);
+    border: 1px solid rgba(62,207,142,0.3);
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 1.25rem;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-weight: 600;
+  }
+  .tab-btn .num {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 0.7rem;
+    margin-right: 6px;
+  }
+
+  /* ── LESSON CARD ── */
+  .lesson-section { display: none; }
+  .lesson-section.visible { display: block; }
+
+  .lesson-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--pink));
+  }
+  .lesson-tag {
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--orange);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .lesson-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .lesson-header p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  /* ── CONCEPTS ── */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .concept-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .concept-card:hover { border-color: var(--accent); }
+  .concept-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+  .concept-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .concept-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block .comment { color: #4d5a85; }
+  .code-block .prop { color: var(--accent); }
+  .code-block .val { color: var(--green); }
+  .code-block .sel { color: var(--pink); }
+  .code-label {
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── EXERCISE ── */
+  .exercise-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .exercise-top {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .exercise-top h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .exercise-top p { font-size: 0.85rem; color: var(--muted); }
+  .diff-badge {
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .diff-easy { background: rgba(62,207,142,0.15); color: var(--green); }
+  .diff-medium { background: rgba(247,163,72,0.15); color: var(--orange); }
+
+  .editor-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 260px;
+  }
+  @media(max-width:700px){ .editor-area { grid-template-columns: 1fr; } }
+
+  .code-editor {
+    border-right: 1px solid var(--border);
+    padding: 1rem;
+  }
+  .code-editor label {
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .code-editor textarea {
+    width: 100%;
+    height: 200px;
+    background: var(--code-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .code-editor textarea:focus { border-color: var(--accent); }
+
+  .preview-area {
+    padding: 1rem;
+    background: var(--bg);
+  }
+  .preview-area label {
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .preview-frame {
+    width: 100%;
+    height: 200px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+  }
+
+  .exercise-actions {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #4a7de0; transform: translateY(-1px); }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); }
+  .btn-success { background: var(--green); color: #0d1a12; }
+  .btn-hint { background: rgba(247,163,72,0.15); color: var(--orange); border: 1px solid rgba(247,163,72,0.3); }
+
+  /* ── FEEDBACK ── */
+  .feedback-box {
+    margin: 1rem 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-success {
+    background: rgba(62,207,142,0.1);
+    border: 1px solid rgba(62,207,142,0.3);
+    color: var(--green);
+  }
+  .feedback-error {
+    background: rgba(224,90,171,0.1);
+    border: 1px solid rgba(224,90,171,0.3);
+    color: var(--pink);
+  }
+  .feedback-hint {
+    background: rgba(247,163,72,0.1);
+    border: 1px solid rgba(247,163,72,0.3);
+    color: var(--orange);
+  }
+
+  /* ── SOLUTION ── */
+  .solution-box {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+  }
+  .solution-box.show { display: block; }
+  .solution-title {
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── TIPS ── */
+  .tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .tips-list li {
+    padding: 0.75rem 1rem;
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .tips-list li strong { color: var(--text); }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    text-align: center;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    position: relative;
+    background: var(--bg);
+    padding: 0 1rem;
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* ── FLEXBOX VISUAL ── */
+  .flex-visual {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  .flex-demo {
+    display: flex;
+    gap: 8px;
+    padding: 1rem;
+    background: rgba(91,141,238,0.08);
+    border: 1px dashed rgba(91,141,238,0.4);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    min-height: 60px;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  .flex-item {
+    background: var(--accent);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .flex-item:nth-child(2) { background: var(--green); color: #0d1a12; }
+  .flex-item:nth-child(3) { background: var(--pink); }
+  .flex-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .flex-ctrl {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s;
+  }
+  .flex-ctrl:hover, .flex-ctrl.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">CSS<span>.</span>Academy</div>
+    <div class="progress-bar-wrap">
+      <span id="progress-label">0 / 4 exercices</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="badge" id="level-badge">⭐ Débutant</div>
+  </div>
+</header>
+
+<div class="wrapper">
+  <div class="hero">
+    <div class="hero-tag">📚 COURS INTERACTIF</div>
+    <h1>Maîtrise le CSS<br><em>étape par étape</em></h1>
+    <p>Des exercices progressifs avec correction instantanée. Tu vas créer de vraies pages web, du positionnement classique jusqu'au Flexbox.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('module1', this)"><span class="num">1</span>Positionnement CSS</button>
+    <button class="tab-btn" onclick="showTab('module2', this)"><span class="num">2</span>Mise en page sans Flexbox</button>
+    <button class="tab-btn" onclick="showTab('module3', this)"><span class="num">3</span>Introduction Flexbox</button>
+    <button class="tab-btn" onclick="showTab('module4', this)"><span class="num">4</span>Projet Final</button>
+  </div>
+
+  <!-- ===== MODULE 1 ===== -->
+  <div id="module1" class="lesson-section visible">
+    <div class="lesson-header">
+      <div class="lesson-tag">MODULE 1 — LES BASES</div>
+      <h2>🎯 Positionnement et sélecteurs CSS</h2>
+      <p>Avant de construire une mise en page, il faut comprendre comment cibler les éléments HTML et leur appliquer des styles. On commence par les fondations !</p>
+    </div>
+
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🎯</div>
+        <h4>Les sélecteurs</h4>
+        <p>On cible un élément par sa balise <code>p { }</code>, sa classe <code>.menu { }</code> ou son ID <code>#logo { }</code>.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📦</div>
+        <h4>Le modèle de boîte</h4>
+        <p>Chaque élément est une boîte avec <strong>margin</strong> (espace extérieur), <strong>padding</strong> (espace intérieur), et <strong>border</strong>.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🎨</div>
+        <h4>Couleurs & Typographie</h4>
+        <p><code>color</code> pour le texte, <code>background-color</code> pour le fond, <code>font-size</code> pour la taille.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label">CSS — Exemple</div>
+      <span class="comment">/* Cibler par balise */</span><br>
+      <span class="sel">h1</span> {<br>
+      &nbsp;&nbsp;<span class="prop">color</span>: <span class="val">#333333</span>;<br>
+      &nbsp;&nbsp;<span class="prop">font-size</span>: <span class="val">32px</span>;<br>
+      &nbsp;&nbsp;<span class="prop">text-align</span>: <span class="val">center</span>;<br>
+      }<br><br>
+      <span class="comment">/* Cibler par classe */</span><br>
+      <span class="sel">.bouton</span> {<br>
+      &nbsp;&nbsp;<span class="prop">background-color</span>: <span class="val">blue</span>;<br>
+      &nbsp;&nbsp;<span class="prop">color</span>: <span class="val">white</span>;<br>
+      &nbsp;&nbsp;<span class="prop">padding</span>: <span class="val">10px 20px</span>;<br>
+      }
+    </div>
+
+    <!-- EXERCICE 1 -->
+    <div class="exercise-wrap">
+      <div class="exercise-top">
+        <div>
+          <h3>✏️ Exercice 1 — Style mon titre et mon bouton</h3>
+          <p>Applique les styles demandés au titre et au bouton. Utilise la zone de code à gauche et vois le résultat en direct !</p>
+        </div>
+        <span class="diff-badge diff-easy">⬤ Facile</span>
+      </div>
+      <div style="padding:1rem 1.5rem; background: rgba(91,141,238,0.06); border-bottom:1px solid var(--border);">
+        <p style="font-size:0.85rem;color:var(--muted);">📋 <strong style="color:var(--text)">Consigne :</strong> Rends le titre <code>h1</code> en couleur <strong>tomato</strong>, centré, avec une taille de <strong>28px</strong>. Donne au bouton un fond <strong>steelblue</strong>, texte blanc, et <strong>padding: 10px 24px</strong>.</p>
+      </div>
+      <div class="editor-area">
+        <div class="code-editor">
+          <label>✍️ Ton CSS ici</label>
+          <textarea id="ex1-css" oninput="updatePreview('ex1')" spellcheck="false">/* Écris ton CSS ici */
+h1 {
+
+}
+
+.bouton {
+
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <label>👁️ Aperçu en direct</label>
+          <iframe id="ex1-frame" class="preview-frame"></iframe>
+        </div>
+      </div>
+      <div class="feedback-box" id="ex1-feedback"></div>
+      <div class="solution-box" id="ex1-solution">
+        <div class="solution-title">✅ Correction</div>
+        <div class="code-block" style="margin:0">
+          <span class="sel">h1</span> {<br>
+          &nbsp;&nbsp;<span class="prop">color</span>: <span class="val">tomato</span>;<br>
+          &nbsp;&nbsp;<span class="prop">text-align</span>: <span class="val">center</span>;<br>
+          &nbsp;&nbsp;<span class="prop">font-size</span>: <span class="val">28px</span>;<br>
+          }<br><br>
+          <span class="sel">.bouton</span> {<br>
+          &nbsp;&nbsp;<span class="prop">background-color</span>: <span class="val">steelblue</span>;<br>
+          &nbsp;&nbsp;<span class="prop">color</span>: <span class="val">white</span>;<br>
+          &nbsp;&nbsp;<span class="prop">padding</span>: <span class="val">10px 24px</span>;<br>
+          }
+        </div>
+      </div>
+      <div class="exercise-actions">
+        <button class="btn btn-primary" onclick="checkEx1()">🔍 Vérifier</button>
+        <button class="btn btn-hint" onclick="showHint('ex1', 'Pense à écrire les propriétés à l\'intérieur des accolades { }. Pour le bouton : background-color (pas background-colour !).')">💡 Indice</button>
+        <button class="btn btn-secondary" onclick="toggleSolution('ex1')">👀 Voir la correction</button>
+        <button class="btn btn-secondary" onclick="resetEx('ex1', '/* Écris ton CSS ici */\nh1 {\n\n}\n\n.bouton {\n\n}')">🔄 Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODULE 2 ===== -->
+  <div id="module2" class="lesson-section">
+    <div class="lesson-header">
+      <div class="lesson-tag">MODULE 2 — MISE EN PAGE CLASSIQUE</div>
+      <h2>🏗️ Navbar + Section Hero (sans Flexbox)</h2>
+      <p>Tu vas créer une vraie barre de navigation avec le <strong>logo à gauche</strong> et les <strong>liens à droite</strong>, puis une section hero avec image de fond. On utilise <code>float</code> et <code>position</code>.</p>
+    </div>
+
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🏊</div>
+        <h4>float: left / right</h4>
+        <p>Permet de faire "flotter" un élément à gauche ou à droite. Le logo flotte à gauche, les liens à droite.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🧹</div>
+        <h4>clearfix</h4>
+        <p>Après des éléments flottants, on ajoute <code>overflow: hidden</code> sur le parent pour que la hauteur soit bien calculée.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🖼️</div>
+        <h4>background-image</h4>
+        <p>Pour une image de fond : <code>background-image: url()</code> + <code>background-size: cover</code>.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📋</div>
+        <h4>list-style: none</h4>
+        <p>Pour enlever les puces d'une liste et transformer des <code>&lt;li&gt;</code> en éléments de navigation inline.</p>
+      </div>
+    </div>
+
+    <ul class="tips-list">
+      <li>🔑 <strong>Astuce :</strong> Pour que <code>float</code> fonctionne, le conteneur parent doit avoir <code>overflow: hidden</code> ou une hauteur définie.</li>
+      <li>🔑 <strong>display: inline-block</strong> transforme les éléments de liste en blocs côte à côte.</li>
+    </ul>
+
+    <!-- EXERCICE 2 -->
+    <div class="exercise-wrap">
+      <div class="exercise-top">
+        <div>
+          <h3>✏️ Exercice 2 — La Barre de Navigation</h3>
+          <p>Logo à gauche avec <code>float: left</code>, liens à droite avec <code>float: right</code>. Pas de Flexbox !</p>
+        </div>
+        <span class="diff-badge diff-easy">⬤ Facile</span>
+      </div>
+      <div style="padding:1rem 1.5rem; background: rgba(91,141,238,0.06); border-bottom:1px solid var(--border);">
+        <p style="font-size:0.85rem;color:var(--muted);">📋 <strong style="color:var(--text)">Consigne :</strong> La navbar a un fond <strong>#1a1a2e</strong>, hauteur <strong>60px</strong>. Le <code>#logo</code> est blanc, à gauche. La <code>#nav-links</code> (liste) est à droite, liens blancs, inline-block, sans décoration.</p>
+      </div>
+      <div class="editor-area">
+        <div class="code-editor">
+          <label>✍️ Ton CSS ici</label>
+          <textarea id="ex2-css" oninput="updatePreview('ex2')" spellcheck="false">nav {
+  /* fond et hauteur */
+}
+
+#logo {
+  /* float gauche, couleur, padding */
+}
+
+#nav-links {
+  /* float droite, enlever les puces */
+  list-style: none;
+}
+
+#nav-links li {
+  /* inline-block pour les mettre côte à côte */
+}
+
+#nav-links a {
+  /* couleur blanche, sans soulignement */
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <label>👁️ Aperçu en direct</label>
+          <iframe id="ex2-frame" class="preview-frame"></iframe>
+        </div>
+      </div>
+      <div class="feedback-box" id="ex2-feedback"></div>
+      <div class="solution-box" id="ex2-solution">
+        <div class="solution-title">✅ Correction complète</div>
+        <div class="code-block" style="margin:0;font-size:0.78rem">
+          <span class="sel">nav</span> { <span class="prop">background-color</span>: <span class="val">#1a1a2e</span>; <span class="prop">height</span>: <span class="val">60px</span>; <span class="prop">overflow</span>: <span class="val">hidden</span>; <span class="prop">padding</span>: <span class="val">0 20px</span>; }<br>
+          <span class="sel">#logo</span> { <span class="prop">float</span>: <span class="val">left</span>; <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">line-height</span>: <span class="val">60px</span>; <span class="prop">font-weight</span>: <span class="val">bold</span>; <span class="prop">font-size</span>: <span class="val">20px</span>; }<br>
+          <span class="sel">#nav-links</span> { <span class="prop">float</span>: <span class="val">right</span>; <span class="prop">list-style</span>: <span class="val">none</span>; <span class="prop">line-height</span>: <span class="val">60px</span>; }<br>
+          <span class="sel">#nav-links li</span> { <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="prop">margin-left</span>: <span class="val">20px</span>; }<br>
+          <span class="sel">#nav-links a</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">text-decoration</span>: <span class="val">none</span>; }
+        </div>
+      </div>
+      <div class="exercise-actions">
+        <button class="btn btn-primary" onclick="checkEx2()">🔍 Vérifier</button>
+        <button class="btn btn-hint" onclick="showHint('ex2', 'N\'oublie pas overflow: hidden sur la nav pour que le float fonctionne. line-height: 60px centre verticalement le texte dans la barre de 60px de hauteur !')">💡 Indice</button>
+        <button class="btn btn-secondary" onclick="toggleSolution('ex2')">👀 Voir la correction</button>
+      </div>
+    </div>
+
+    <!-- EXERCICE 3 -->
+    <div class="exercise-wrap">
+      <div class="exercise-top">
+        <div>
+          <h3>✏️ Exercice 3 — Section Hero avec image de fond</h3>
+          <p>Une section pleine largeur avec une image en arrière-plan, un titre, un paragraphe et un bouton à l'intérieur.</p>
+        </div>
+        <span class="diff-badge diff-medium">⬤ Intermédiaire</span>
+      </div>
+      <div style="padding:1rem 1.5rem; background: rgba(91,141,238,0.06); border-bottom:1px solid var(--border);">
+        <p style="font-size:0.85rem;color:var(--muted);">📋 <strong style="color:var(--text)">Consigne :</strong> La <code>.hero</code> doit avoir <strong>height: 300px</strong>, une image de fond (utilise une URL de placeholder), <strong>background-size: cover</strong>. Le contenu est centré. Le bouton a un fond orange, texte blanc, padding.</p>
+      </div>
+      <div class="editor-area">
+        <div class="code-editor">
+          <label>✍️ Ton CSS ici</label>
+          <textarea id="ex3-css" oninput="updatePreview('ex3')" spellcheck="false">.hero {
+  height: 300px;
+  /* image de fond */
+  background-image: url('https://picsum.photos/800/300');
+  /* couvrir toute la section */
+  
+  /* centrer le texte */
+  text-align: center;
+  /* ajouter padding-top pour pousser le contenu vers le bas */
+  padding-top: 60px;
+}
+
+.hero h2 {
+  /* texte blanc, grand */
+}
+
+.hero p {
+  /* couleur claire */
+}
+
+.hero .btn-hero {
+  /* fond orange, texte blanc, padding */
+  margin-top: 20px;
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <label>👁️ Aperçu en direct</label>
+          <iframe id="ex3-frame" class="preview-frame"></iframe>
+        </div>
+      </div>
+      <div class="feedback-box" id="ex3-feedback"></div>
+      <div class="solution-box" id="ex3-solution">
+        <div class="solution-title">✅ Correction</div>
+        <div class="code-block" style="margin:0;font-size:0.78rem">
+          <span class="sel">.hero</span> { <span class="prop">height</span>: <span class="val">300px</span>; <span class="prop">background-image</span>: <span class="val">url('https://picsum.photos/800/300')</span>; <span class="prop">background-size</span>: <span class="val">cover</span>; <span class="prop">background-position</span>: <span class="val">center</span>; <span class="prop">text-align</span>: <span class="val">center</span>; <span class="prop">padding-top</span>: <span class="val">60px</span>; }<br>
+          <span class="sel">.hero h2</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">font-size</span>: <span class="val">36px</span>; <span class="prop">text-shadow</span>: <span class="val">0 2px 8px rgba(0,0,0,0.6)</span>; }<br>
+          <span class="sel">.hero p</span> { <span class="prop">color</span>: <span class="val">#f0f0f0</span>; <span class="prop">margin-top</span>: <span class="val">10px</span>; }<br>
+          <span class="sel">.hero .btn-hero</span> { <span class="prop">background-color</span>: <span class="val">orange</span>; <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">padding</span>: <span class="val">12px 30px</span>; <span class="prop">border</span>: <span class="val">none</span>; <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="prop">margin-top</span>: <span class="val">20px</span>; }
+        </div>
+      </div>
+      <div class="exercise-actions">
+        <button class="btn btn-primary" onclick="checkEx3()">🔍 Vérifier</button>
+        <button class="btn btn-hint" onclick="showHint('ex3', 'background-size: cover est la clé pour que l\'image couvre toute la section. Ajoute aussi background-position: center pour centrer l\'image.')">💡 Indice</button>
+        <button class="btn btn-secondary" onclick="toggleSolution('ex3')">👀 Voir la correction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODULE 3 ===== -->
+  <div id="module3" class="lesson-section">
+    <div class="lesson-header">
+      <div class="lesson-tag">MODULE 3 — FLEXBOX</div>
+      <h2>💪 Bienvenue dans le monde Flexbox !</h2>
+      <p>Flexbox rend la mise en page <em>tellement</em> plus simple. Une seule propriété <code>display: flex</code> et tout change. Joue avec le démonstrateur interactif ci-dessous !</p>
+    </div>
+
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🪄</div>
+        <h4>display: flex</h4>
+        <p>Active Flexbox sur le conteneur. Tous les enfants directs deviennent des <em>flex items</em>, alignés en ligne par défaut.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">↔️</div>
+        <h4>justify-content</h4>
+        <p>Contrôle la répartition sur l'axe horizontal : <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">↕️</div>
+        <h4>align-items</h4>
+        <p>Contrôle l'alignement sur l'axe vertical : <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>stretch</code>.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔄</div>
+        <h4>flex-direction</h4>
+        <p>Oriente les éléments : <code>row</code> (horizontal, défaut) ou <code>column</code> (vertical). Puissant pour les layouts !</p>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>DÉMONSTRATEUR INTERACTIF</span></div>
+
+    <div class="flex-visual">
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Clique sur les boutons pour voir Flexbox en action :</p>
+
+      <div class="flex-demo" id="flex-demo-box">
+        <div class="flex-item">Item A</div>
+        <div class="flex-item">Item B</div>
+        <div class="flex-item">Item C</div>
+      </div>
+
+      <div style="margin-bottom:0.75rem">
+        <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;font-family:'Space Mono',monospace;">justify-content :</p>
+        <div class="flex-controls">
+          <button class="flex-ctrl active" onclick="setFlex('justify-content','flex-start',this,'jc')">flex-start</button>
+          <button class="flex-ctrl" onclick="setFlex('justify-content','center',this,'jc')">center</button>
+          <button class="flex-ctrl" onclick="setFlex('justify-content','flex-end',this,'jc')">flex-end</button>
+          <button class="flex-ctrl" onclick="setFlex('justify-content','space-between',this,'jc')">space-between</button>
+          <button class="flex-ctrl" onclick="setFlex('justify-content','space-around',this,'jc')">space-around</button>
+        </div>
+      </div>
+      <div style="margin-bottom:0.75rem">
+        <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;font-family:'Space Mono',monospace;">align-items :</p>
+        <div class="flex-controls">
+          <button class="flex-ctrl active" onclick="setFlex('align-items','stretch',this,'ai')">stretch</button>
+          <button class="flex-ctrl" onclick="setFlex('align-items','center',this,'ai')">center</button>
+          <button class="flex-ctrl" onclick="setFlex('align-items','flex-start',this,'ai')">flex-start</button>
+          <button class="flex-ctrl" onclick="setFlex('align-items','flex-end',this,'ai')">flex-end</button>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;font-family:'Space Mono',monospace;">flex-direction :</p>
+        <div class="flex-controls">
+          <button class="flex-ctrl active" onclick="setFlex('flex-direction','row',this,'fd')">row</button>
+          <button class="flex-ctrl" onclick="setFlex('flex-direction','column',this,'fd')">column</button>
+          <button class="flex-ctrl" onclick="setFlex('flex-direction','row-reverse',this,'fd')">row-reverse</button>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;padding:0.75rem 1rem;background:var(--card);border-radius:8px;font-family:'Space Mono',monospace;font-size:0.78rem;">
+        <span style="color:var(--muted)">CSS généré : </span>
+        <span style="color:var(--pink)">.container</span> { <span style="color:var(--accent)">display</span>: <span style="color:var(--green)">flex</span>; <span id="css-live-output" style="color:var(--green)">justify-content: flex-start; align-items: stretch; flex-direction: row;</span> }
+      </div>
+    </div>
+
+    <!-- EXERCICE 4 -->
+    <div class="exercise-wrap">
+      <div class="exercise-top">
+        <div>
+          <h3>✏️ Exercice 4 — Navbar avec Flexbox</h3>
+          <p>Recrée la même navbar qu'avant, mais cette fois avec Flexbox. Compare avec la version <code>float</code> — c'est bien plus simple !</p>
+        </div>
+        <span class="diff-badge diff-medium">⬤ Intermédiaire</span>
+      </div>
+      <div style="padding:1rem 1.5rem; background: rgba(91,141,238,0.06); border-bottom:1px solid var(--border);">
+        <p style="font-size:0.85rem;color:var(--muted);">📋 <strong style="color:var(--text)">Consigne :</strong> Utilise <code>display: flex</code> + <code>justify-content: space-between</code> + <code>align-items: center</code> sur la nav. Logo blanc à gauche, liens blancs à droite. <strong>Pas de float !</strong></p>
+      </div>
+      <div class="editor-area">
+        <div class="code-editor">
+          <label>✍️ Ton CSS ici</label>
+          <textarea id="ex4-css" oninput="updatePreview('ex4')" spellcheck="false">nav {
+  background-color: #1a1a2e;
+  height: 60px;
+  padding: 0 20px;
+  /* Active Flexbox ici */
+  
+  /* Logo à gauche, liens à droite */
+  
+  /* Centrer verticalement */
+  
+}
+
+#logo {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+#nav-links {
+  list-style: none;
+  /* Flexbox sur la liste aussi ! */
+  
+  gap: 20px;
+}
+
+#nav-links a {
+  color: white;
+  text-decoration: none;
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <label>👁️ Aperçu en direct</label>
+          <iframe id="ex4-frame" class="preview-frame"></iframe>
+        </div>
+      </div>
+      <div class="feedback-box" id="ex4-feedback"></div>
+      <div class="solution-box" id="ex4-solution">
+        <div class="solution-title">✅ Correction — La magie du Flexbox</div>
+        <div class="code-block" style="margin:0;font-size:0.78rem">
+          <span class="sel">nav</span> { <span class="prop">background-color</span>: <span class="val">#1a1a2e</span>; <span class="prop">height</span>: <span class="val">60px</span>; <span class="prop">padding</span>: <span class="val">0 20px</span>; <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="prop">align-items</span>: <span class="val">center</span>; }<br>
+          <span class="sel">#logo</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">font-weight</span>: <span class="val">bold</span>; <span class="prop">font-size</span>: <span class="val">20px</span>; }<br>
+          <span class="sel">#nav-links</span> { <span class="prop">list-style</span>: <span class="val">none</span>; <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">gap</span>: <span class="val">20px</span>; }<br>
+          <span class="sel">#nav-links a</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">text-decoration</span>: <span class="val">none</span>; }
+        </div>
+      </div>
+      <div class="exercise-actions">
+        <button class="btn btn-primary" onclick="checkEx4()">🔍 Vérifier</button>
+        <button class="btn btn-hint" onclick="showHint('ex4', 'display: flex va sur le conteneur parent (nav). justify-content: space-between pousse le premier élément à gauche et le dernier à droite. align-items: center centre verticalement.')">💡 Indice</button>
+        <button class="btn btn-secondary" onclick="toggleSolution('ex4')">👀 Voir la correction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODULE 4 ===== -->
+  <div id="module4" class="lesson-section">
+    <div class="lesson-header">
+      <div class="lesson-tag">MODULE 4 — PROJET FINAL</div>
+      <h2>🚀 Construis une vraie page web complète !</h2>
+      <p>Tu vas assembler tout ce que tu as appris : une navbar avec logo et liens, une section hero avec image, titre, paragraphe et bouton. C'est ton premier vrai projet !</p>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+      <h4 style="margin-bottom:1rem;color:var(--orange);">🗺️ Structure HTML fournie</h4>
+      <div class="code-block" style="margin:0;font-size:0.78rem">
+        <span class="comment">&lt;!-- NAVBAR --&gt;</span><br>
+        &lt;<span class="sel">nav</span>&gt;<br>
+        &nbsp;&nbsp;&lt;<span class="sel">div</span> id=<span class="val">"logo"</span>&gt;MonSite&lt;/<span class="sel">div</span>&gt;<br>
+        &nbsp;&nbsp;&lt;<span class="sel">ul</span> id=<span class="val">"nav-links"</span>&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="sel">li</span>&gt;&lt;<span class="sel">a</span> href=<span class="val">"#"</span>&gt;Accueil&lt;/<span class="sel">a</span>&gt;&lt;/<span class="sel">li</span>&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="sel">li</span>&gt;&lt;<span class="sel">a</span> href=<span class="val">"#"</span>&gt;À propos&lt;/<span class="sel">a</span>&gt;&lt;/<span class="sel">li</span>&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="sel">li</span>&gt;&lt;<span class="sel">a</span> href=<span class="val">"#"</span>&gt;Contact&lt;/<span class="sel">a</span>&gt;&lt;/<span class="sel">li</span>&gt;<br>
+        &nbsp;&nbsp;&lt;/<span class="sel">ul</span>&gt;<br>
+        &lt;/<span class="sel">nav</span>&gt;<br><br>
+        <span class="comment">&lt;!-- HERO --&gt;</span><br>
+        &lt;<span class="sel">section</span> class=<span class="val">"hero"</span>&gt;<br>
+        &nbsp;&nbsp;&lt;<span class="sel">h2</span>&gt;Bienvenue sur mon site !&lt;/<span class="sel">h2</span>&gt;<br>
+        &nbsp;&nbsp;&lt;<span class="sel">p</span>&gt;Je suis étudiant en CSS et j'apprends à créer des pages web.&lt;/<span class="sel">p</span>&gt;<br>
+        &nbsp;&nbsp;&lt;<span class="sel">button</span> class=<span class="val">"btn-hero"</span>&gt;Découvrir&lt;/<span class="sel">button</span>&gt;<br>
+        &lt;/<span class="sel">section</span>&gt;
+      </div>
+    </div>
+
+    <div class="exercise-wrap">
+      <div class="exercise-top">
+        <div>
+          <h3>🏆 Projet Final — Page complète</h3>
+          <p>Utilise Flexbox pour la navbar et les propriétés background pour le hero. Tu peux utiliser TOUTES les techniques vues dans ce cours !</p>
+        </div>
+        <span class="diff-badge" style="background:rgba(224,90,171,0.15);color:var(--pink);">⬤ Avancé</span>
+      </div>
+      <div class="editor-area" style="min-height:340px">
+        <div class="code-editor">
+          <label>✍️ Ton CSS (projet libre !)</label>
+          <textarea id="ex5-css" oninput="updatePreview('ex5')" style="height:280px;" spellcheck="false">/* TA PAGE COMPLÈTE */
+
+nav {
+  
+}
+
+#logo {
+  
+}
+
+#nav-links {
+  list-style: none;
+}
+
+#nav-links li {
+  
+}
+
+#nav-links a {
+  
+}
+
+.hero {
+  height: 400px;
+  background-image: url('https://picsum.photos/900/400?grayscale');
+  text-align: center;
+}
+
+.hero h2 {
+  
+}
+
+.hero p {
+  
+}
+
+.btn-hero {
+  
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <label>👁️ Ta page en direct</label>
+          <iframe id="ex5-frame" class="preview-frame" style="height:280px;"></iframe>
+        </div>
+      </div>
+      <div class="feedback-box" id="ex5-feedback"></div>
+      <div class="solution-box" id="ex5-solution">
+        <div class="solution-title">✅ Un exemple de solution</div>
+        <div class="code-block" style="margin:0;font-size:0.75rem;line-height:1.9">
+          <span class="sel">nav</span> { <span class="prop">background-color</span>: <span class="val">#16213e</span>; <span class="prop">padding</span>: <span class="val">0 30px</span>; <span class="prop">height</span>: <span class="val">65px</span>; <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="prop">align-items</span>: <span class="val">center</span>; }<br>
+          <span class="sel">#logo</span> { <span class="prop">color</span>: <span class="val">#4fc3f7</span>; <span class="prop">font-size</span>: <span class="val">22px</span>; <span class="prop">font-weight</span>: <span class="val">bold</span>; }<br>
+          <span class="sel">#nav-links</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">list-style</span>: <span class="val">none</span>; <span class="prop">gap</span>: <span class="val">25px</span>; }<br>
+          <span class="sel">#nav-links a</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">text-decoration</span>: <span class="val">none</span>; <span class="prop">font-size</span>: <span class="val">15px</span>; }<br>
+          <span class="sel">.hero</span> { <span class="prop">height</span>: <span class="val">400px</span>; <span class="prop">background-image</span>: <span class="val">url('https://picsum.photos/900/400?grayscale')</span>; <span class="prop">background-size</span>: <span class="val">cover</span>; <span class="prop">background-position</span>: <span class="val">center</span>; <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-direction</span>: <span class="val">column</span>; <span class="prop">justify-content</span>: <span class="val">center</span>; <span class="prop">align-items</span>: <span class="val">center</span>; }<br>
+          <span class="sel">.hero h2</span> { <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">font-size</span>: <span class="val">40px</span>; <span class="prop">text-shadow</span>: <span class="val">0 2px 8px rgba(0,0,0,0.7)</span>; }<br>
+          <span class="sel">.hero p</span> { <span class="prop">color</span>: <span class="val">#e0e0e0</span>; <span class="prop">margin-top</span>: <span class="val">12px</span>; <span class="prop">font-size</span>: <span class="val">16px</span>; }<br>
+          <span class="sel">.btn-hero</span> { <span class="prop">margin-top</span>: <span class="val">24px</span>; <span class="prop">background-color</span>: <span class="val">orange</span>; <span class="prop">color</span>: <span class="val">white</span>; <span class="prop">border</span>: <span class="val">none</span>; <span class="prop">padding</span>: <span class="val">14px 35px</span>; <span class="prop">font-size</span>: <span class="val">16px</span>; <span class="prop">cursor</span>: <span class="val">pointer</span>; <span class="prop">border-radius</span>: <span class="val">6px</span>; }
+        </div>
+      </div>
+      <div class="exercise-actions">
+        <button class="btn btn-success" onclick="checkEx5()">🏆 Valider mon projet</button>
+        <button class="btn btn-secondary" onclick="toggleSolution('ex5')">👀 Voir un exemple</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ── HTML des exercices pour les iframes ──
+const htmlTemplates = {
+  ex1: `<style>{CSS}</style><h1>Bienvenue sur ma page !</h1><button class="bouton">Cliquer ici</button>`,
+  ex2: `<style>{CSS}</style><nav style="overflow:hidden"><div id="logo">MonLogo</div><ul id="nav-links"><li><a href="#">Accueil</a></li><li><a href="#">À propos</a></li><li><a href="#">Contact</a></li></ul></nav>`,
+  ex3: `<style>{CSS}</style><section class="hero"><h2>Mon Site Web</h2><p>Bienvenue sur ma page de présentation</p><button class="btn-hero">En savoir plus</button></section>`,
+  ex4: `<style>{CSS}</style><nav><div id="logo">MonLogo</div><ul id="nav-links"><li><a href="#">Accueil</a></li><li><a href="#">À propos</a></li><li><a href="#">Contact</a></li></ul></nav>`,
+  ex5: `<style>{CSS}</style><nav><div id="logo">MonSite</div><ul id="nav-links"><li><a href="#">Accueil</a></li><li><a href="#">À propos</a></li><li><a href="#">Contact</a></li></ul></nav><section class="hero"><h2>Bienvenue sur mon site !</h2><p>Je suis étudiant en CSS et j'apprends à créer des pages web.</p><button class="btn-hero">Découvrir</button></section>`
+};
+
+let doneCount = 0;
+const done = {};
+
+function updatePreview(id) {
+  const css = document.getElementById(id + '-css').value;
+  const frame = document.getElementById(id + '-frame');
+  const html = htmlTemplates[id].replace('{CSS}', css);
+  frame.srcdoc = html;
+}
+
+// init all previews
+['ex1','ex2','ex3','ex4','ex5'].forEach(id => {
+  setTimeout(() => updatePreview(id), 100);
+});
+
+function showFeedback(id, type, msg) {
+  const box = document.getElementById(id + '-feedback');
+  box.className = 'feedback-box show feedback-' + type;
+  box.innerHTML = msg;
+}
+
+function showHint(id, msg) {
+  showFeedback(id, 'hint', '💡 <strong>Indice :</strong> ' + msg);
+}
+
+function toggleSolution(id) {
+  const box = document.getElementById(id + '-solution');
+  box.classList.toggle('show');
+}
+
+function resetEx(id, val) {
+  document.getElementById(id + '-css').value = val;
+  updatePreview(id);
+}
+
+function markDone(id) {
+  if (!done[id]) {
+    done[id] = true;
+    doneCount++;
+    const fill = Math.round((doneCount / 4) * 100);
+    document.getElementById('progress-fill').style.width = fill + '%';
+    document.getElementById('progress-label').textContent = doneCount + ' / 4 exercices';
+    if (doneCount >= 3) document.getElementById('level-badge').textContent = '🌟 Intermédiaire';
+    if (doneCount >= 4) document.getElementById('level-badge').textContent = '🏆 Avancé';
+  }
+}
+
+// ── Vérification Ex1 ──
+function checkEx1() {
+  const css = document.getElementById('ex1-css').value.toLowerCase();
+  const ok1 = css.includes('color') && css.includes('tomato');
+  const ok2 = css.includes('text-align') && css.includes('center');
+  const ok3 = css.includes('background-color') && (css.includes('steelblue') || css.includes('steel blue'));
+  const ok4 = css.includes('padding');
+  if (ok1 && ok2 && ok3 && ok4) {
+    showFeedback('ex1', 'success', '🎉 Parfait ! Tu as bien stylisé le titre en tomato centré et le bouton en steelblue avec du padding. Bravo !');
+    markDone('ex1');
+  } else {
+    let tips = [];
+    if (!ok1) tips.push('Le titre doit avoir <code>color: tomato</code>');
+    if (!ok2) tips.push('Le titre doit être centré avec <code>text-align: center</code>');
+    if (!ok3) tips.push('Le bouton a besoin de <code>background-color: steelblue</code>');
+    if (!ok4) tips.push('Le bouton a besoin d\'un <code>padding</code>');
+    showFeedback('ex1', 'error', '❌ Pas encore… Vérifie ces points :<br>• ' + tips.join('<br>• '));
+  }
+}
+
+// ── Vérification Ex2 ──
+function checkEx2() {
+  const css = document.getElementById('ex2-css').value.toLowerCase();
+  const ok1 = css.includes('background-color') && (css.includes('#1a1a2e') || css.includes('1a1a2e'));
+  const ok2 = css.includes('float') && css.includes('left');
+  const ok3 = css.includes('float') && css.includes('right');
+  const ok4 = css.includes('inline-block') || css.includes('display: inline');
+  if (ok1 && ok2 && ok3) {
+    showFeedback('ex2', 'success', '🎉 Excellent ! Tu as utilisé float: left pour le logo et float: right pour les liens. C\'est exactement comme ça qu\'on faisait la mise en page avant Flexbox !');
+    markDone('ex2');
+  } else {
+    let tips = [];
+    if (!ok1) tips.push('La nav doit avoir <code>background-color: #1a1a2e</code>');
+    if (!ok2) tips.push('Le logo doit avoir <code>float: left</code>');
+    if (!ok3) tips.push('Les nav-links doivent avoir <code>float: right</code>');
+    showFeedback('ex2', 'error', '❌ Presque ! Vérifie :<br>• ' + tips.join('<br>• '));
+  }
+}
+
+// ── Vérification Ex3 ──
+function checkEx3() {
+  const css = document.getElementById('ex3-css').value.toLowerCase();
+  const ok1 = css.includes('background-size') && css.includes('cover');
+  const ok2 = css.includes('height');
+  const ok3 = css.includes('color') && (css.includes('white') || css.includes('#fff'));
+  if (ok1 && ok2 && ok3) {
+    showFeedback('ex3', 'success', '🎉 Super travail ! background-size: cover est la propriété clé pour les sections hero. Tu sais maintenant créer de belles sections avec image de fond !');
+    markDone('ex3');
+  } else {
+    let tips = [];
+    if (!ok1) tips.push('<code>background-size: cover</code> est indispensable pour couvrir toute la section');
+    if (!ok2) tips.push('Définis une <code>height</code> sur la section hero');
+    if (!ok3) tips.push('Le titre doit être en blanc pour être visible sur l\'image');
+    showFeedback('ex3', 'error', '❌ Pas encore… Vérifie :<br>• ' + tips.join('<br>• '));
+  }
+}
+
+// ── Vérification Ex4 ──
+function checkEx4() {
+  const css = document.getElementById('ex4-css').value.toLowerCase();
+  const ok1 = css.includes('display') && css.includes('flex');
+  const ok2 = css.includes('justify-content') && css.includes('space-between');
+  const ok3 = css.includes('align-items') && css.includes('center');
+  const hasFloat = css.includes('float');
+  if (ok1 && ok2 && ok3 && !hasFloat) {
+    showFeedback('ex4', 'success', '🏆 Magnifique ! Tu as compris Flexbox ! Compares maintenant avec ton code de l\'exercice 2 — c\'est beaucoup plus simple avec display: flex, non ?');
+    markDone('ex4');
+  } else if (hasFloat) {
+    showFeedback('ex4', 'error', '⚠️ Tu utilises encore <code>float</code> ! L\'objectif de cet exercice est de faire la navbar avec Flexbox uniquement. Retire les float et utilise <code>justify-content: space-between</code>.');
+  } else {
+    let tips = [];
+    if (!ok1) tips.push('<code>display: flex</code> sur la nav');
+    if (!ok2) tips.push('<code>justify-content: space-between</code> pour logo à gauche, liens à droite');
+    if (!ok3) tips.push('<code>align-items: center</code> pour centrer verticalement');
+    showFeedback('ex4', 'error', '❌ Pas encore… Il manque :<br>• ' + tips.join('<br>• '));
+  }
+}
+
+// ── Vérification Ex5 ──
+function checkEx5() {
+  const css = document.getElementById('ex5-css').value.toLowerCase();
+  const ok1 = css.includes('display') && css.includes('flex');
+  const ok2 = css.includes('background-size') && css.includes('cover');
+  const ok3 = css.includes('background-image');
+  const ok4 = css.includes('list-style') && css.includes('none');
+  const score = [ok1,ok2,ok3,ok4].filter(Boolean).length;
+  if (score >= 3) {
+    showFeedback('ex5', 'success', '🏆🎉 FÉLICITATIONS ! Tu as créé ta première vraie page web complète avec une navbar Flexbox et une section hero ! Tu es maintenant prêt(e) pour des projets encore plus ambitieux. Continue comme ça !');
+    markDone('ex5');
+  } else {
+    showFeedback('ex5', 'error', '🔍 Bon début ! Assure-toi d\'avoir : Flexbox sur la navbar (<code>display: flex</code>), <code>background-image</code> + <code>background-size: cover</code> sur le hero, et <code>list-style: none</code> sur les liens. (' + score + '/4 critères validés)');
+  }
+}
+
+// ── Flexbox démo ──
+const flexState = { 'justify-content': 'flex-start', 'align-items': 'stretch', 'flex-direction': 'row' };
+const groupBtns = { jc: [], ai: [], fd: [] };
+
+function setFlex(prop, val, btn, group) {
+  flexState[prop] = val;
+  const demo = document.getElementById('flex-demo-box');
+  demo.style.justifyContent = flexState['justify-content'];
+  demo.style.alignItems = flexState['align-items'];
+  demo.style.flexDirection = flexState['flex-direction'];
+  demo.style.height = flexState['flex-direction'] === 'column' ? '160px' : '60px';
+  // update active
+  document.querySelectorAll('.flex-ctrl').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + group + "'")) {
+      b.classList.remove('active');
+    }
+  });
+  btn.classList.add('active');
+  document.getElementById('css-live-output').textContent =
+    `justify-content: ${flexState['justify-content']}; align-items: ${flexState['align-items']}; flex-direction: ${flexState['flex-direction']};`;
+}
+
+// ── Tabs ──
+function showTab(id, btn) {
+  document.querySelectorAll('.lesson-section').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  setTimeout(() => updatePreview('ex' + id.replace('module','')), 100);
+}
+</script>
+</body>
+</html>
